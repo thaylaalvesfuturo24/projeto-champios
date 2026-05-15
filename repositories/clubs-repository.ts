@@ -1,0 +1,51 @@
+import { ClubModel } from "../models/club-model";
+import fs from "fs/promises";
+
+const database = [
+  {
+    id: 1,
+    name: "Real Madrid",
+  },
+  {
+    id: 2,
+    name: "Barcelona",
+  },
+  {
+    id: 3,
+    name: "Manchester City",
+  },
+  {
+    id: 4,
+    name: "Liverpool",
+  },
+  {
+    id: 5,
+    name: "Bayern Munich",
+  },
+  {
+    id: 6,
+    name: "Paris Saint-Germain",
+  },
+  {
+    id: 7,
+    name: "Juventus",
+  },
+  {
+    id: 8,
+    name: "Arsenal",
+  },
+  {
+    id: 9,
+    name: "Chelsea",
+  },
+  {
+    id: 10,
+    name: "Borussia Dortmund",
+  },
+];
+
+export const findAllClubs = async (): Promise<ClubModel[]> => {
+  const data = await fs.readFile("./src/data/clubs.json", "utf-8");
+  const clubs: ClubModel[] = JSON.parse(data);
+  return clubs;
+};
